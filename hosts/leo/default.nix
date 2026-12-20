@@ -2,6 +2,11 @@
 {
   environment.systemPackages = [ pkgs.vim ];
 
+  # Allow specific unfree packages without needing NIXPKGS_ALLOW_UNFREE / --impure.
+  # home-manager uses global pkgs, so this covers home.packages too.
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (pkgs.lib.getName pkg) [ "amp-cli" ];
+
   nix.settings.experimental-features = "nix-command flakes";
 
   # Enable nix flakes

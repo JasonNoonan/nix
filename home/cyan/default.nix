@@ -20,6 +20,7 @@
 
   home.packages = with pkgs; [
     agent-browser
+    amp-cli
     asdf-vm
     bun
     chafa

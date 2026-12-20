@@ -34,6 +34,14 @@
 
     #nix-homebrew
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    # Override nix-homebrew's pinned brew: homebrew-core bottles now use
+    # manifest_sha256, which brew < 7.0.14 can't parse. Drop once nix-homebrew
+    # bumps brew-src past 7.0.14.
+    nix-homebrew.inputs.brew-src.follows = "brew-src";
+    brew-src = {
+      url = "github:Homebrew/brew/7.0.15";
+      flake = false;
+    };
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
       flake = false;
